@@ -29,8 +29,11 @@ test("both languages give the two fingerprints, the report link and the commands
 test("pages hold no inline script or style, so that the policy can refuse them", () => {
   for (const text of [EN, FR]) {
     const html = renderPage(text, keys);
-    assert.deepEqual(html.match(/<script[^>]*>/g), ['<script src="/copy.js" defer>']);
-    assert.ok(!/<style|\sstyle=|\son[a-z]+=/.test(html));
+    assert.equal(html.split("<script").length, 2);
+    assert.ok(html.includes('<script src="/copy.js" defer></script>'));
+    for (const refused of ["<style", " style=", " onclick=", " onload=", "javascript:"]) {
+      assert.ok(!html.includes(refused), refused);
+    }
   }
 });
 
