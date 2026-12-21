@@ -1,0 +1,42 @@
+<p align="center">
+  <img src="docs/cover.png" width="240" alt="Cover art of Dragon Quest Monsters: Joker">
+</p>
+
+<h1 align="center">playdqmj1-security</h1>
+
+<p align="center">
+  Where to report a PlayDQMJ1 vulnerability, and the keys that sign its releases.
+</p>
+
+<p align="center">
+  <a href="https://security.dqmj1.wiki"><b>security.dqmj1.wiki</b></a> ·
+  <a href="https://github.com/FantasmaGlad/playdqmj1-client/security/advisories/new"><b>Report privately</b></a> ·
+  <a href="https://security.dqmj1.wiki/fr/">Français</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/FantasmaGlad/playdqmj1-security/actions/workflows/ci.yml"><img src="https://github.com/FantasmaGlad/playdqmj1-security/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/FantasmaGlad/playdqmj1-security/actions/workflows/watch.yml"><img src="https://github.com/FantasmaGlad/playdqmj1-security/actions/workflows/watch.yml/badge.svg?branch=main" alt="Key watch"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License: MIT"></a>
+</p>
+
+## Keys
+
+| Use | Fingerprint |
+| :--- | :--- |
+| [Reports](https://security.dqmj1.wiki/security.asc) | `EE53 031A 96AC F37A 4650`<br>`666E E5E2 E368 F2A1 F706` |
+| [Releases](https://security.dqmj1.wiki/release.asc) | `7AF3 AFFC F710 2D5D 244F`<br>`1D6F 73F4 573A 6E27 8260` |
+
+## Related
+
+| Repository | Content |
+| :--- | :--- |
+| [playdqmj1-client](https://github.com/FantasmaGlad/playdqmj1-client) | The game, for desktop and browser |
+| [playdqmj1-web](https://github.com/FantasmaGlad/playdqmj1-web) | [play.dqmj1.wiki](https://play.dqmj1.wiki) |
+| [playdqmj1-server](https://github.com/FantasmaGlad/playdqmj1-server) | PvP server and public API |
+| [playdqmj1-core](https://github.com/FantasmaGlad/playdqmj1-core) | Formats, battles and protocol |
+| [playdqmj1-reverse](https://github.com/FantasmaGlad/playdqmj1-reverse) | ROM tools and verification |
+
+## License
+
+MIT: [LICENSE](LICENSE). The cover art belongs to Square Enix and is not covered by this license.
