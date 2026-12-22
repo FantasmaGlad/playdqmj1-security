@@ -18,7 +18,7 @@ export const PAGE: Page = {
   report: {
     title: "Report",
     steps: [
-      `1. Open a <a href="${ADVISORY}">private GitHub report</a>. Without a GitHub account, fetch the key and check its fingerprint against the one above:`,
+      `1. Open a <a href="${ADVISORY}">private GitHub report</a>. Without a GitHub account, fetch the key. The fingerprint that gpg shows must be the one above: compare them.`,
       "2. Encrypt the report. Attach your own public key to get an encrypted reply:",
       `3. Send the encrypted file to <a href="mailto:${MAIL}">${MAIL}</a>.`,
     ],
@@ -27,15 +27,17 @@ export const PAGE: Page = {
   releaseKey: "Release key",
   verify: {
     title: "Check a release",
-    intro: "The checksums of every release are signed by the release key. In the folder of the download:",
-    outro: "The signature must name the fingerprint above. A release without a valid signature is not ours.",
+    intro:
+      "The checksums of every release are signed by the release key. Put SHA256SUMS and SHA256SUMS.asc of the release beside the file you downloaded, then run in that folder:",
+    outro:
+      "The fingerprint that gpg shows must be the one above: compare them. The last command must accept the signature, then print OK after the name of your file. If it stops before, the file is not ours: do not open it.",
   },
   scope: {
     title: "Scope",
     terms: [
       [
         "Covered",
-        "The latest release and the main branch of every PlayDQMJ1 repository, the game page, the PvP server, the public API and the release workflows.",
+        "The latest release and the main branch of every PlayDQMJ1 repository, the game page and its portal, the PvP server, the public API, this site and the release workflows.",
       ],
       [
         "Not covered",

@@ -2,7 +2,7 @@ import { escape } from "./escape.ts";
 import { HOME } from "./home.ts";
 import type { KeyFacts } from "./key.ts";
 import { renderFrame } from "./layout.ts";
-import { MAIL, POLICY, SITE } from "./links.ts";
+import { POLICY, SITE } from "./links.ts";
 import type { Locale, Page, Term } from "./locales/text.ts";
 
 export type SiteKeys = { security: KeyFacts; release: KeyFacts };
@@ -39,11 +39,10 @@ function reportSection({ report }: Page): string {
 <p>${report.steps[0]}</p>
 ${commands([
   `curl --fail --remote-name ${SITE}/security.asc`,
-  "gpg --import security.asc",
-  `gpg --fingerprint ${MAIL}`,
+  "gpg --show-keys security.asc",
 ])}
 <p>${report.steps[1]}</p>
-${commands([`gpg --armor --encrypt --recipient ${MAIL} ${report.file}`])}
+${commands([`gpg --armor --encrypt --recipient-file security.asc ${report.file}`])}
 <p>${report.steps[2]}</p>
 </section>`;
 }
@@ -54,9 +53,9 @@ function verifySection({ verify }: Page): string {
 <p>${escape(verify.intro)}</p>
 ${commands([
   `curl --fail --remote-name ${SITE}/release.asc`,
-  "gpg --import release.asc",
-  "gpg --verify SHA256SUMS.asc SHA256SUMS",
-  "sha256sum --check --ignore-missing SHA256SUMS",
+  "gpg --show-keys release.asc",
+  "gpg --dearmor --output release.gpg release.asc",
+  "gpgv --keyring ./release.gpg SHA256SUMS.asc SHA256SUMS && sha256sum --check --ignore-missing SHA256SUMS",
 ])}
 <p>${escape(verify.outro)}</p>
 </section>`;

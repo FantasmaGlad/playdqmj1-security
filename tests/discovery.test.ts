@@ -5,7 +5,7 @@ import { robots, sitemap } from "../src/crawlers.ts";
 import { HOME } from "../src/home.ts";
 import { DEFAULT_LOCALE, LOCALES, pathOf, urlOf } from "../src/locales/index.ts";
 import { renderMissing } from "../src/missing.ts";
-import { KEYS, PAGES } from "./pages.ts";
+import { PAGES } from "./pages.ts";
 
 const capture = (html: string, pattern: RegExp): string => {
   const found = [...html.matchAll(new RegExp(pattern, "g"))];
@@ -68,12 +68,12 @@ test("the sitemap gives every address once, with the day of its last change", ()
   const xml = sitemap(LOCALES.map((locale) => ({ url: urlOf(locale), changed: HOME.changed })));
   const listed = [...xml.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod><\/url>/g)];
   assert.deepEqual(listed.map(([, url]) => url).sort(), PAGES.map(({ locale, path }) => urlOf(locale, path)).sort());
-  assert.ok(robots.startsWith("User-agent: *\nAllow: /\n"));
-  assert.ok(robots.endsWith("Sitemap: https://security.dqmj1.wiki/sitemap.xml\n"));
+  assert.equal(robots, "User-agent: *\nAllow: /\n\nSitemap: https://security.dqmj1.wiki/sitemap.xml\n");
+  for (const { html } of PAGES) assert.ok(!html.includes("noindex"));
 });
 
-test("a page whose text changes changes its day too", () => {
-  const current = digest([LOCALES.map(({ page }) => page), KEYS]);
+test("a page whose content changes changes its day too", () => {
+  const current = digest(PAGES.map(({ html }) => capture(html, /<main>([^]*)<\/main>/)));
   assert.equal(current, HOME.digest, `${HOME.path}: set "changed" to today and "digest" to ${current}`);
 });
 

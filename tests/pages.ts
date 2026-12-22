@@ -4,7 +4,7 @@ import { readKey } from "../src/key.ts";
 import { LOCALES } from "../src/locales/index.ts";
 import { renderPage } from "../src/page.ts";
 
-const read = (name: string): string => readFileSync(new URL(`../public/${name}`, import.meta.url), "utf8");
+export const read = (name: string): string => readFileSync(new URL(`../public/${name}`, import.meta.url), "utf8");
 
 export const KEYS = { security: readKey(read("security.asc")), release: readKey(read("release.asc")) };
 

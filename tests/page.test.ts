@@ -1,36 +1,52 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { readdirSync } from "node:fs";
 import { test } from "node:test";
 import { escape } from "../src/escape.ts";
-import { readKey } from "../src/key.ts";
-import { LOCALES } from "../src/locales/index.ts";
-import { renderPage } from "../src/page.ts";
+import { SITE } from "../src/links.ts";
+import { KEYS, PAGES, read } from "./pages.ts";
 
-const read = (name: string): string => readFileSync(new URL(`../public/${name}`, import.meta.url), "utf8");
-const keys = { security: readKey(read("security.asc")), release: readKey(read("release.asc")) };
+const commandsOf = (html: string): string[] =>
+  [...html.matchAll(/<pre><code>([^<]+)<\/code><\/pre>/g)].flatMap(([, block = ""]) => block.split("\n"));
 
-test("every language gives the two fingerprints, the report link and the commands", () => {
-  for (const locale of LOCALES) {
-    const html = renderPage(locale, keys);
-    for (const expected of [
-      `<html lang="${locale.lang}">`,
-      keys.security.fingerprint,
-      keys.release.fingerprint,
-      "playdqmj1-client/security/advisories/new",
+test("each key is shown under its own title, with its own file", () => {
+  for (const { locale, html } of PAGES) {
+    for (const [title, key, file] of [
+      [locale.page.reportKey, KEYS.security, "/security.asc"],
+      [locale.page.releaseKey, KEYS.release, "/release.asc"],
+    ] as const) {
+      const section = html.split("<section>").find((part) => part.startsWith(`\n<h2>${title}</h2>`));
+      assert.ok(section, `${locale.lang}: ${title}`);
+      assert.deepEqual(section.match(/<code>[^<]+<\/code>/g), [`<code>${key.fingerprint}</code>`]);
+      assert.ok(section.includes(escape(key.identity)) && section.includes(`<a href="${file}">`));
+    }
+  }
+});
+
+test("every language gives the same commands and the same addresses", () => {
+  for (const { locale, html } of PAGES) {
+    assert.deepEqual(commandsOf(html), [
       "curl --fail --remote-name https://security.dqmj1.wiki/security.asc",
-      "gpg --import security.asc",
-      "gpg --fingerprint security@dqmj1.wiki",
-      "gpg --verify SHA256SUMS.asc SHA256SUMS",
-      "PlayDQMJ1 Security &lt;security@dqmj1.wiki&gt;",
+      "gpg --show-keys security.asc",
+      `gpg --armor --encrypt --recipient-file security.asc ${locale.page.report.file}`,
+      "curl --fail --remote-name https://security.dqmj1.wiki/release.asc",
+      "gpg --show-keys release.asc",
+      "gpg --dearmor --output release.gpg release.asc",
+      "gpgv --keyring ./release.gpg SHA256SUMS.asc SHA256SUMS &amp;&amp; sha256sum --check --ignore-missing SHA256SUMS",
+    ]);
+    for (const address of [
+      "https://github.com/FantasmaGlad/playdqmj1-client/security/advisories/new",
+      "https://github.com/FantasmaGlad/playdqmj1-client/security/policy",
+      "mailto:security@dqmj1.wiki",
+      "https://play.dqmj1.wiki",
     ]) {
-      assert.ok(html.includes(expected), `${locale.lang}: ${expected}`);
+      assert.ok(html.includes(`<a href="${address}"`), `${locale.lang}: ${address}`);
     }
   }
 });
 
 test("a page runs one script file and holds no inline style, so that the policy can refuse the rest", () => {
-  for (const locale of LOCALES) {
-    const html = renderPage(locale, keys);
+  for (const { html } of PAGES) {
     const scripts = [...html.matchAll(/<script\b([^>]*)>/gi)].map(([, attributes = ""]) => attributes.trim());
     const run = scripts.filter((attributes) => attributes !== 'type="application/ld+json"');
     assert.deepEqual(run, ['src="/copy.js" defer']);
@@ -38,8 +54,16 @@ test("a page runs one script file and holds no inline style, so that the policy 
       assert.ok(!html.includes(refused), refused);
     }
   }
+  execFileSync(process.execPath, ["--check", new URL("../public/copy.js", import.meta.url).pathname]);
 });
 
 test("text is escaped", () => {
   assert.equal(escape(`<a href="x">&`), "&lt;a href=&quot;x&quot;&gt;&amp;");
+});
+
+test("the files that name the site and its search key agree with it", () => {
+  assert.equal(read("CNAME").trim(), new URL(SITE).host);
+  const keys = readdirSync(new URL("../public", import.meta.url)).filter((name) => /^[0-9a-f]{32}\.txt$/.test(name));
+  assert.equal(keys.length, 1);
+  assert.equal(`${read(keys[0] ?? "")}.txt`, keys[0]);
 });

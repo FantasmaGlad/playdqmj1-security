@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DEFAULT_LOCALE, LOCALES, pathOf } from "../src/locales/index.ts";
-import type { Locale } from "../src/locales/text.ts";
 
 const shape = (value: unknown): unknown => {
   if (typeof value === "string") return value.trim() === "" ? "empty" : "text";
@@ -10,7 +9,8 @@ const shape = (value: unknown): unknown => {
     : Object.fromEntries(Object.entries(value as object).map(([key, item]) => [key, shape(item)]));
 };
 
-const texts = ({ lang, name, ...locale }: Locale): string => JSON.stringify(locale);
+const leaves = (value: unknown): string[] =>
+  typeof value === "string" ? [value] : Object.values(value as object).flatMap(leaves);
 
 test("a language says everything that the default one says", () => {
   for (const locale of LOCALES) {
@@ -19,12 +19,10 @@ test("a language says everything that the default one says", () => {
   }
 });
 
-test("a language keeps the figures of the default one", () => {
-  const figures = (locale: Locale): string[] => (texts(locale).match(/\d+/g) ?? []).sort();
-  for (const locale of LOCALES) {
-    const missing = figures(DEFAULT_LOCALE).filter((figure) => !figures(locale).includes(figure));
-    assert.deepEqual(missing, [], locale.lang);
-  }
+test("each sentence keeps the figures of the default language, in the same order", () => {
+  const figures = (text: string): string[] => text.replaceAll("PlayDQMJ1", "").match(/\d+/g) ?? [];
+  const expected = leaves(DEFAULT_LOCALE.page).map(figures);
+  for (const locale of LOCALES) assert.deepEqual(leaves(locale.page).map(figures), expected, locale.lang);
 });
 
 test("a language has a standard tag, its own name and one address", () => {

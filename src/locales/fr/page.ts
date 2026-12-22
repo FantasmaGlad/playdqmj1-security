@@ -18,7 +18,7 @@ export const PAGE: Page = {
   report: {
     title: "Signaler",
     steps: [
-      `1. Ouvrez un <a href="${ADVISORY}">signalement privé sur GitHub</a>. Sans compte GitHub, récupérez la clé et comparez son empreinte avec celle ci-dessus :`,
+      `1. Ouvrez un <a href="${ADVISORY}">signalement privé sur GitHub</a>. Sans compte GitHub, récupérez la clé. L'empreinte affichée par gpg doit être celle ci-dessus : comparez-les.`,
       "2. Chiffrez le rapport. Joignez votre propre clé publique pour recevoir une réponse chiffrée :",
       `3. Envoyez le fichier chiffré à <a href="mailto:${MAIL}">${MAIL}</a>.`,
     ],
@@ -27,15 +27,17 @@ export const PAGE: Page = {
   releaseKey: "Clé des versions",
   verify: {
     title: "Vérifier une version",
-    intro: "Les sommes de chaque version sont signées par la clé des versions. Dans le dossier du téléchargement :",
-    outro: "La signature doit citer l'empreinte ci-dessus. Une version sans signature valide ne vient pas de nous.",
+    intro:
+      "Les sommes de chaque version sont signées par la clé des versions. Placez les fichiers SHA256SUMS et SHA256SUMS.asc de la version à côté du fichier téléchargé, puis lancez dans ce dossier :",
+    outro:
+      "L'empreinte affichée par gpg doit être celle ci-dessus : comparez-les. La dernière commande doit accepter la signature, puis afficher OK après le nom de votre fichier. Si elle s'arrête avant, le fichier ne vient pas de nous : ne l'ouvrez pas.",
   },
   scope: {
     title: "Périmètre",
     terms: [
       [
         "Couvert",
-        "La dernière version et la branche principale de chaque dépôt PlayDQMJ1, la page de jeu, le serveur PvP, l'API publique et les workflows de publication.",
+        "La dernière version et la branche principale de chaque dépôt PlayDQMJ1, la page de jeu et son portail, le serveur PvP, l'API publique, ce site et les workflows de publication.",
       ],
       [
         "Hors périmètre",
