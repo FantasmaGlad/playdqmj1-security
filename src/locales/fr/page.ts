@@ -37,7 +37,7 @@ export const PAGE: Page = {
     terms: [
       [
         "Couvert",
-        "La dernière version et la branche principale de chaque dépôt PlayDQMJ1, la page de jeu et son portail, le serveur PvP, l'API publique, ce site et les workflows de publication.",
+        "La dernière version et la branche principale de chaque dépôt PlayDQMJ1, la page d'accueil dqmj1.wiki, la page de jeu et son portail, le serveur PvP, l'API publique, ce site et les workflows de publication.",
       ],
       [
         "Hors périmètre",

@@ -13,7 +13,7 @@ compare() {
 
 compare https://security.dqmj1.wiki/security.asc security.asc
 compare https://security.dqmj1.wiki/release.asc release.asc
-for host in security.dqmj1.wiki play.dqmj1.wiki; do
+for host in security.dqmj1.wiki play.dqmj1.wiki dqmj1.wiki; do
   compare "https://$host/.well-known/security.txt" .well-known/security.txt
 done
 
