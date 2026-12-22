@@ -69,7 +69,7 @@ test("the sitemap gives every address once, with the day of its last change", ()
   const listed = [...xml.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod><\/url>/g)];
   assert.deepEqual(listed.map(([, url]) => url).sort(), PAGES.map(({ locale, path }) => urlOf(locale, path)).sort());
   assert.equal(robots, "User-agent: *\nAllow: /\n\nSitemap: https://security.dqmj1.wiki/sitemap.xml\n");
-  for (const { html } of PAGES) assert.ok(!html.includes("noindex"));
+  for (const { html } of PAGES) assert.doesNotMatch(html, /noindex/i);
 });
 
 test("a page whose content changes changes its day too", () => {

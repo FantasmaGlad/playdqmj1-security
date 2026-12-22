@@ -39,7 +39,7 @@ function reportSection({ report }: Page): string {
 <p>${report.steps[0]}</p>
 ${commands([
   `curl --fail --remote-name ${SITE}/security.asc`,
-  "gpg --show-keys security.asc",
+  "gpg --show-keys --with-fingerprint security.asc",
 ])}
 <p>${report.steps[1]}</p>
 ${commands([`gpg --armor --encrypt --recipient-file security.asc ${report.file}`])}
@@ -53,9 +53,8 @@ function verifySection({ verify }: Page): string {
 <p>${escape(verify.intro)}</p>
 ${commands([
   `curl --fail --remote-name ${SITE}/release.asc`,
-  "gpg --show-keys release.asc",
-  "gpg --dearmor --output release.gpg release.asc",
-  "gpgv --keyring ./release.gpg SHA256SUMS.asc SHA256SUMS && sha256sum --check --ignore-missing SHA256SUMS",
+  "gpg --show-keys --with-fingerprint release.asc",
+  "gpg --dearmor < release.asc > release.gpg && gpgv --keyring ./release.gpg SHA256SUMS.asc SHA256SUMS && sha256sum --check --ignore-missing SHA256SUMS",
 ])}
 <p>${escape(verify.outro)}</p>
 </section>`;

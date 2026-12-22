@@ -38,7 +38,7 @@ Read the [contributing guide](docs/CONTRIBUTING.md) and the [code of conduct](do
 
 | Repository | Content |
 | :--- | :--- |
-| [playdqmj1-client](https://github.com/FantasmaGlad/playdqmj1-client) | The game, for desktop and browser |
+| [playdqmj1-client](https://github.com/FantasmaGlad/playdqmj1-client) | The client, for desktop and browser |
 | [playdqmj1-web](https://github.com/FantasmaGlad/playdqmj1-web) | [play.dqmj1.wiki](https://play.dqmj1.wiki) |
 | [playdqmj1-server](https://github.com/FantasmaGlad/playdqmj1-server) | PvP server and public API |
 | [playdqmj1-core](https://github.com/FantasmaGlad/playdqmj1-core) | Formats, battles and protocol |

@@ -18,7 +18,7 @@ export const PAGE: Page = {
   report: {
     title: "Report",
     steps: [
-      `1. Open a <a href="${ADVISORY}">private GitHub report</a>. Without a GitHub account, fetch the key. The fingerprint that gpg shows must be the one above: compare them.`,
+      `1. Open a <a href="${ADVISORY}">private GitHub report</a>. Without a GitHub account, fetch the key. The fingerprint that gpg shows must be the one above: compare them, and stop if gpg says that the key is revoked or expired.`,
       "2. Encrypt the report. Attach your own public key to get an encrypted reply:",
       `3. Send the encrypted file to <a href="mailto:${MAIL}">${MAIL}</a>.`,
     ],
@@ -30,7 +30,7 @@ export const PAGE: Page = {
     intro:
       "The checksums of every release are signed by the release key. Put SHA256SUMS and SHA256SUMS.asc of the release beside the file you downloaded, then run in that folder:",
     outro:
-      "The fingerprint that gpg shows must be the one above: compare them. The last command must accept the signature, then print OK after the name of your file. If it stops before, the file is not ours: do not open it.",
+      "The fingerprint that gpg shows must be the one above: compare them, and stop if gpg says that the key is revoked or expired. The last command must accept the signature, then print OK after the name of your file. If it stops before, the file is not ours: do not open it.",
   },
   scope: {
     title: "Scope",

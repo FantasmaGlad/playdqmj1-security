@@ -27,13 +27,13 @@ test("every language gives the same commands and the same addresses", () => {
   for (const { locale, html } of PAGES) {
     assert.deepEqual(commandsOf(html), [
       "curl --fail --remote-name https://security.dqmj1.wiki/security.asc",
-      "gpg --show-keys security.asc",
+      "gpg --show-keys --with-fingerprint security.asc",
       `gpg --armor --encrypt --recipient-file security.asc ${locale.page.report.file}`,
       "curl --fail --remote-name https://security.dqmj1.wiki/release.asc",
-      "gpg --show-keys release.asc",
-      "gpg --dearmor --output release.gpg release.asc",
-      "gpgv --keyring ./release.gpg SHA256SUMS.asc SHA256SUMS &amp;&amp; sha256sum --check --ignore-missing SHA256SUMS",
+      "gpg --show-keys --with-fingerprint release.asc",
+      "gpg --dearmor &lt; release.asc &gt; release.gpg &amp;&amp; gpgv --keyring ./release.gpg SHA256SUMS.asc SHA256SUMS &amp;&amp; sha256sum --check --ignore-missing SHA256SUMS",
     ]);
+    for (const sentence of [locale.page.report.steps[0], locale.page.verify.outro]) assert.match(sentence, /gpg/, locale.lang);
     for (const address of [
       "https://github.com/FantasmaGlad/playdqmj1-client/security/advisories/new",
       "https://github.com/FantasmaGlad/playdqmj1-client/security/policy",
@@ -63,6 +63,7 @@ test("text is escaped", () => {
 
 test("the files that name the site and its search key agree with it", () => {
   assert.equal(read("CNAME").trim(), new URL(SITE).host);
+  assert.ok(read("../scripts/announce.sh").includes(`{host: "${new URL(SITE).host}", key: $key, `));
   const keys = readdirSync(new URL("../public", import.meta.url)).filter((name) => /^[0-9a-f]{32}\.txt$/.test(name));
   assert.equal(keys.length, 1);
   assert.equal(`${read(keys[0] ?? "")}.txt`, keys[0]);
