@@ -31,7 +31,7 @@ test("every language gives the two fingerprints, the report link and the command
 test("a page runs one script file and holds no inline style, so that the policy can refuse the rest", () => {
   for (const locale of LOCALES) {
     const html = renderPage(locale, keys);
-    const scripts = [...html.matchAll(/<script([^>]*)>/g)].map(([, attributes = ""]) => attributes.trim());
+    const scripts = [...html.matchAll(/<script\b([^>]*)>/gi)].map(([, attributes = ""]) => attributes.trim());
     const run = scripts.filter((attributes) => attributes !== 'type="application/ld+json"');
     assert.deepEqual(run, ['src="/copy.js" defer']);
     for (const refused of ["<style", " style=", " onclick=", " onload=", "javascript:"]) {
