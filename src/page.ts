@@ -21,7 +21,6 @@ function head(text: Text): string {
 <link rel="canonical" href="${urlOf(text)}">
 <link rel="alternate" hreflang="en" href="${SITE}/">
 <link rel="alternate" hreflang="fr" href="${SITE}/fr/">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css">
 <script src="/copy.js" defer></script>
 </head>`;
