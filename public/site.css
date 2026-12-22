@@ -18,24 +18,22 @@ p { margin: 0.3em 0; }
 a { color: #000; text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 2px; }
 code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; overflow-wrap: anywhere; }
-pre { position: relative; width: fit-content; max-width: 100%; margin: 0.3em 0 0.7em; padding: 0 2.2em 0 0; font-size: 0.88em; line-height: 1.45; }
+pre { position: relative; width: fit-content; max-width: 100%; margin: 0.3em 0 0.7em; padding: 0 5em 0 0; font-size: 0.88em; line-height: 1.45; }
 pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .copy {
   position: absolute;
-  top: 0.05em;
+  top: 0;
   right: 0;
-  display: inline-flex;
-  width: 1.5em;
-  height: 1.5em;
-  align-items: center;
-  justify-content: center;
   padding: 0;
   border: 0;
   background: none;
-  color: #666;
+  color: #595959;
+  font: inherit;
+  font-size: 0.85em;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
   cursor: pointer;
 }
-.copy svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .copy:hover, .copy:focus-visible { color: #000; }
 .copy:focus-visible { outline: 2px solid #000; outline-offset: 1px; }
 dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 1.2em; row-gap: 0.15em; margin: 0.3em 0; }
