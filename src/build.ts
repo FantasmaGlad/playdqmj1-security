@@ -1,9 +1,11 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { robots, sitemap } from "./crawlers.ts";
+import { HOME } from "./home.ts";
 import { readKey } from "./key.ts";
+import { LOCALES, pathOf, urlOf } from "./locales/index.ts";
+import { renderMissing } from "./missing.ts";
 import { renderPage, type SiteKeys } from "./page.ts";
-import { EN, FR, urlOf } from "./text.ts";
 
 const root = join(import.meta.dirname, "..");
 const output = join(root, "dist");
@@ -15,10 +17,15 @@ const keys: SiteKeys = {
   security: readKey(publicFile("security.asc")),
   release: readKey(publicFile("release.asc")),
 };
-for (const text of [EN, FR]) {
-  const target = join(output, text.path, "index.html");
+const write = (path: string, html: string): void => {
+  const target = join(output, path, "index.html");
   mkdirSync(dirname(target), { recursive: true });
-  writeFileSync(target, renderPage(text, keys));
+  writeFileSync(target, html);
+};
+for (const locale of LOCALES) {
+  write(pathOf(locale), renderPage(locale, keys));
 }
+const addresses = LOCALES.map((locale) => ({ url: urlOf(locale), changed: HOME.changed }));
+writeFileSync(join(output, "404.html"), renderMissing());
 writeFileSync(join(output, "robots.txt"), robots);
-writeFileSync(join(output, "sitemap.xml"), sitemap([EN, FR].map(urlOf)));
+writeFileSync(join(output, "sitemap.xml"), sitemap(addresses));

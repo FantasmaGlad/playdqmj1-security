@@ -1,49 +1,70 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { readdirSync } from "node:fs";
 import { test } from "node:test";
-import { robots, sitemap } from "../src/crawlers.ts";
-import { readKey } from "../src/key.ts";
-import { escape, renderPage } from "../src/page.ts";
-import { EN, FR, urlOf } from "../src/text.ts";
+import { escape } from "../src/escape.ts";
+import { SITE } from "../src/links.ts";
+import { KEYS, PAGES, read } from "./pages.ts";
 
-const read = (name: string): string => readFileSync(new URL(`../public/${name}`, import.meta.url), "utf8");
-const keys = { security: readKey(read("security.asc")), release: readKey(read("release.asc")) };
+const commandsOf = (html: string): string[] =>
+  [...html.matchAll(/<pre><code>([^<]+)<\/code><\/pre>/g)].flatMap(([, block = ""]) => block.split("\n"));
 
-test("both languages give the two fingerprints, the report link and the commands", () => {
-  for (const text of [EN, FR]) {
-    const html = renderPage(text, keys);
-    for (const expected of [
-      `<html lang="${text.lang}">`,
-      keys.security.fingerprint,
-      keys.release.fingerprint,
-      "playdqmj1-client/security/advisories/new",
-      "gpg --locate-keys security@dqmj1.wiki",
-      "gpg --verify SHA256SUMS.asc SHA256SUMS",
-      "PlayDQMJ1 Security &lt;security@dqmj1.wiki&gt;",
-    ]) {
-      assert.ok(html.includes(expected), `${text.lang}: ${expected}`);
+test("each key is shown under its own title, with its own file", () => {
+  for (const { locale, html } of PAGES) {
+    for (const [title, key, file] of [
+      [locale.page.reportKey, KEYS.security, "/security.asc"],
+      [locale.page.releaseKey, KEYS.release, "/release.asc"],
+    ] as const) {
+      const section = html.split("<section>").find((part) => part.startsWith(`\n<h2>${title}</h2>`));
+      assert.ok(section, `${locale.lang}: ${title}`);
+      assert.deepEqual(section.match(/<code>[^<]+<\/code>/g), [`<code>${key.fingerprint}</code>`]);
+      assert.ok(section.includes(escape(key.identity)) && section.includes(`<a href="${file}">`));
     }
   }
 });
 
-test("pages hold no inline script or style, so that the policy can refuse them", () => {
-  for (const text of [EN, FR]) {
-    const html = renderPage(text, keys);
-    assert.equal(html.split("<script").length, 2);
-    assert.ok(html.includes('<script src="/copy.js" defer></script>'));
+test("every language gives the same commands and the same addresses", () => {
+  for (const { locale, html } of PAGES) {
+    assert.deepEqual(commandsOf(html), [
+      "curl --fail --remote-name https://security.dqmj1.wiki/security.asc",
+      "gpg --show-keys --with-fingerprint security.asc",
+      `gpg --armor --encrypt --recipient-file security.asc ${locale.page.report.file}`,
+      "curl --fail --remote-name https://security.dqmj1.wiki/release.asc",
+      "gpg --show-keys --with-fingerprint release.asc",
+      "gpg --dearmor &lt; release.asc &gt; release.gpg &amp;&amp; gpgv --keyring ./release.gpg SHA256SUMS.asc SHA256SUMS &amp;&amp; sha256sum --check --ignore-missing SHA256SUMS",
+    ]);
+    for (const sentence of [locale.page.report.steps[0], locale.page.verify.outro]) assert.match(sentence, /gpg/, locale.lang);
+    for (const address of [
+      "https://github.com/FantasmaGlad/playdqmj1-client/security/advisories/new",
+      "https://github.com/FantasmaGlad/playdqmj1-client/security/policy",
+      "mailto:security@dqmj1.wiki",
+      "https://play.dqmj1.wiki",
+    ]) {
+      assert.ok(html.includes(`<a href="${address}"`), `${locale.lang}: ${address}`);
+    }
+  }
+});
+
+test("a page runs one script file and holds no inline style, so that the policy can refuse the rest", () => {
+  for (const { html } of PAGES) {
+    const scripts = [...html.matchAll(/<script\b([^>]*)>/gi)].map(([, attributes = ""]) => attributes.trim());
+    const run = scripts.filter((attributes) => attributes !== 'type="application/ld+json"');
+    assert.deepEqual(run, ['src="/copy.js" defer']);
     for (const refused of ["<style", " style=", " onclick=", " onload=", "javascript:"]) {
       assert.ok(!html.includes(refused), refused);
     }
   }
+  execFileSync(process.execPath, ["--check", new URL("../public/copy.js", import.meta.url).pathname]);
 });
 
 test("text is escaped", () => {
   assert.equal(escape(`<a href="x">&`), "&lt;a href=&quot;x&quot;&gt;&amp;");
 });
 
-test("the sitemap lists both languages", () => {
-  const xml = sitemap([EN, FR].map(urlOf));
-  assert.ok(xml.includes("<loc>https://security.dqmj1.wiki/</loc>"));
-  assert.ok(xml.includes("<loc>https://security.dqmj1.wiki/fr/</loc>"));
-  assert.ok(robots.endsWith("Sitemap: https://security.dqmj1.wiki/sitemap.xml\n"));
+test("the files that name the site and its search key agree with it", () => {
+  assert.equal(read("CNAME").trim(), new URL(SITE).host);
+  assert.ok(read("../scripts/announce.sh").includes(`{host: "${new URL(SITE).host}", key: $key, `));
+  const keys = readdirSync(new URL("../public", import.meta.url)).filter((name) => /^[0-9a-f]{32}\.txt$/.test(name));
+  assert.equal(keys.length, 1);
+  assert.equal(`${read(keys[0] ?? "")}.txt`, keys[0]);
 });
