@@ -5,13 +5,16 @@
 <h1 align="center">playdqmj1-security</h1>
 
 <p align="center">
+  <b>English</b> · <a href="docs/README.fr.md">Français</a> · <a href="docs/README.ja.md">日本語</a>
+</p>
+
+<p align="center">
   Where to report a PlayDQMJ1 vulnerability, and the keys that sign its releases.
 </p>
 
 <p align="center">
   <a href="https://security.dqmj1.wiki"><b>security.dqmj1.wiki</b></a> ·
-  <a href="https://github.com/FantasmaGlad/playdqmj1-client/security/advisories/new"><b>Report privately</b></a> ·
-  <a href="https://security.dqmj1.wiki/fr/">Français</a>
+  <a href="https://github.com/FantasmaGlad/playdqmj1-client/security/advisories/new"><b>Report privately</b></a>
 </p>
 
 <p align="center">
@@ -27,6 +30,10 @@
 | [Reports](https://security.dqmj1.wiki/security.asc) | `EE53 031A 96AC F37A 4650`<br>`666E E5E2 E368 F2A1 F706` |
 | [Releases](https://security.dqmj1.wiki/release.asc) | `7AF3 AFFC F710 2D5D 244F`<br>`1D6F 73F4 573A 6E27 8260` |
 
+## Contributing
+
+Read the [contributing guide](docs/CONTRIBUTING.md) and the [code of conduct](docs/CODE_OF_CONDUCT.md) first.
+
 ## Related
 
 | Repository | Content |
@@ -39,4 +46,4 @@
 
 ## License
 
-MIT: [LICENSE](LICENSE). The cover art belongs to Square Enix and is not covered by this license.
+MIT: [LICENSE](LICENSE). It does not cover the cover art or the game Dragon Quest Monsters: Joker, whose rights are all reserved to SQUARE ENIX. PlayDQMJ1 is an unofficial fan project, not affiliated with SQUARE ENIX.
