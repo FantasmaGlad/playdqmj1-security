@@ -4,6 +4,7 @@ import { readdirSync } from "node:fs";
 import { test } from "node:test";
 import { escape } from "../src/escape.ts";
 import { SITE } from "../src/links.ts";
+import { pathOf } from "../src/locales/index.ts";
 import { KEYS, PAGES, read } from "./pages.ts";
 
 const commandsOf = (html: string): string[] =>
@@ -39,6 +40,8 @@ test("every language gives the same commands and the same addresses", () => {
       "https://github.com/FantasmaGlad/playdqmj1-client/security/policy",
       "mailto:security@dqmj1.wiki",
       "https://play.dqmj1.wiki",
+      `https://dqmj1.wiki${pathOf(locale)}`,
+      `https://reverse.dqmj1.wiki${pathOf(locale)}`,
     ]) {
       assert.ok(html.includes(`<a href="${address}"`), `${locale.lang}: ${address}`);
     }
