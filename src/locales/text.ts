@@ -19,5 +19,6 @@ export type Locale = {
   territory: string;
   name: string;
   missing: string;
+  share: { title: string; lines: readonly string[] };
   page: Page;
 };

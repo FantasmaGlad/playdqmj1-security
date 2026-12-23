@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test, { type TestContext } from "node:test";
 
-const HOSTS = ["security.dqmj1.wiki", "play.dqmj1.wiki", "dqmj1.wiki"];
+const HOSTS = ["security.dqmj1.wiki", "play.dqmj1.wiki", "dqmj1.wiki", "reverse.dqmj1.wiki", "music.dqmj1.wiki"];
 const CONTACT = ".well-known/security.txt";
 const POLICY = "content-security-policy: default-src 'none'; frame-ancestors 'none'";
 const HEADERS = ["strict-transport-security: max-age=31536000", "x-content-type-options: nosniff", POLICY];
@@ -83,6 +83,16 @@ test("every altered, missing or misdirected file is named, whatever comes first"
     `FAILED https://play.dqmj1.wiki/${CONTACT} is not the file of the repository`,
     "FAILED an absent address answers 404",
   ].toSorted());
+});
+
+test("the contact file of each site is compared with the signed one", (t) => {
+  for (const host of HOSTS) {
+    const site = published(t);
+    site.write(`${host}/${CONTACT}`, "Contact: mailto:other@example.org");
+    const { status, failures } = site.check();
+    assert.equal(status, 1);
+    assert.ok(failures.includes(`FAILED https://${host}/${CONTACT} is not the file of the repository`), host);
+  }
 });
 
 test("an address that exists where none should is a failure", (t) => {

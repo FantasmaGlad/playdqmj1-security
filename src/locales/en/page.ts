@@ -37,7 +37,7 @@ export const PAGE: Page = {
     terms: [
       [
         "Covered",
-        "The latest release and the main branch of every PlayDQMJ1 repository, the home page dqmj1.wiki, the game page and its portal, the map of the ROM reverse.dqmj1.wiki, the PvP server, the public API, this site and the release workflows.",
+        "The latest release and the main branch of every PlayDQMJ1 repository, the home page dqmj1.wiki, the game page and its portal, the map of the ROM reverse.dqmj1.wiki, the music workshop music.dqmj1.wiki, the PvP server, the public API, this site and the release workflows.",
       ],
       [
         "Not covered",

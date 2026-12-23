@@ -37,7 +37,7 @@ export const PAGE: Page = {
     terms: [
       [
         "対象",
-        "すべての PlayDQMJ1 リポジトリの最新リリースと main ブランチ、トップページ dqmj1.wiki、ゲームとポータルのページ、ROM の構成図 reverse.dqmj1.wiki、対戦サーバー、公開 API、このサイト、リリース用ワークフロー。",
+        "すべての PlayDQMJ1 リポジトリの最新リリースと main ブランチ、トップページ dqmj1.wiki、ゲームとポータルのページ、ROM の構成図 reverse.dqmj1.wiki、作曲ツール music.dqmj1.wiki、対戦サーバー、公開 API、このサイト、リリース用ワークフロー。",
       ],
       [
         "対象外",
