@@ -13,3 +13,5 @@ pnpm run build
 ```
 
 A page says the same thing in every language: a change of one carries the others.
+
+`pnpm run share` draws the images of `public/share/`, which a link to a page shows, from the texts of `src/locales/`. The files of `scripts/share/` are the same in each repository that has a site. Its font, under its own [license](../scripts/share/OFL.txt), holds the letters in use: `subset.py` adds one.

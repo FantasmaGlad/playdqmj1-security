@@ -6,5 +6,6 @@ export const FR: Locale = {
   territory: "fr_FR",
   name: "Français",
   missing: "Cette page n'existe pas.",
+  share: { title: "Sécurité de PlayDQMJ1", lines: ["Signaler une faille, vérifier une version"] },
   page: PAGE,
 };

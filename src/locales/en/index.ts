@@ -6,5 +6,6 @@ export const EN: Locale = {
   territory: "en_US",
   name: "English",
   missing: "This page does not exist.",
+  share: { title: "PlayDQMJ1 security", lines: ["Report a vulnerability, check a release"] },
   page: PAGE,
 };

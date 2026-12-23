@@ -1,1 +1,1 @@
-export const HOME = { path: "/", changed: "2026-12-23", digest: "8ec689b802959952" } as const;
+export const HOME = { path: "/", changed: "2026-12-23", digest: "aa51ab826a05c0a4" } as const;

@@ -1,7 +1,8 @@
 import { escape } from "./escape.ts";
-import { GAME, PROJECT, REPOSITORY, ROM_MAP } from "./links.ts";
+import { GAME, MUSIC, PROJECT, REPOSITORY, ROM_MAP } from "./links.ts";
 import { DEFAULT_LOCALE, LOCALES, pathOf, urlOf } from "./locales/index.ts";
 import type { Locale } from "./locales/text.ts";
+import { shareImage } from "./share.ts";
 import { siteName } from "./structured.ts";
 
 export type Frame = {
@@ -44,6 +45,7 @@ function head(frame: Frame): string {
     `<link rel="canonical" href="${urlOf(locale, path)}">`,
     ...alternates(path),
     ...sharing(frame),
+    ...shareImage(locale),
     ...(path === "/" && locale === DEFAULT_LOCALE ? [siteName()] : []),
     '<link rel="stylesheet" href="/site.css">',
     ...(script ? [`<script src="${script.source}" defer></script>`] : []),
@@ -59,6 +61,7 @@ function footer({ locale, path }: Frame): string {
     `<a href="${PROJECT}${pathOf(locale, "/")}">dqmj1.wiki</a>`,
     `<a href="${GAME}${pathOf(locale, "/")}">play.dqmj1.wiki</a>`,
     `<a href="${ROM_MAP}${pathOf(locale, "/")}">reverse.dqmj1.wiki</a>`,
+    `<a href="${MUSIC}${pathOf(locale, "/")}">music.dqmj1.wiki</a>`,
     `<a href="${REPOSITORY}">GitHub</a>`,
     ...languages,
   ];

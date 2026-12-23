@@ -6,5 +6,6 @@ export const JA: Locale = {
   territory: "ja_JP",
   name: "日本語",
   missing: "このページは存在しません。",
+  share: { title: "PlayDQMJ1 のセキュリティ", lines: ["脆弱性の報告とリリースの検証"] },
   page: PAGE,
 };
