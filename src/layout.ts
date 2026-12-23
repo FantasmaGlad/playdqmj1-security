@@ -57,7 +57,7 @@ function footer({ locale, path }: Frame): string {
   );
   const links = [
     `<a href="${PROJECT}${pathOf(locale, "/")}">dqmj1.wiki</a>`,
-    `<a href="${GAME}">play.dqmj1.wiki</a>`,
+    `<a href="${GAME}${pathOf(locale, "/")}">play.dqmj1.wiki</a>`,
     `<a href="${ROM_MAP}${pathOf(locale, "/")}">reverse.dqmj1.wiki</a>`,
     `<a href="${REPOSITORY}">GitHub</a>`,
     ...languages,

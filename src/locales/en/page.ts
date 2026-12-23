@@ -30,14 +30,14 @@ export const PAGE: Page = {
     intro:
       "The checksums of every release are signed by the release key. Put SHA256SUMS and SHA256SUMS.asc of the release beside the file you downloaded, then run in that folder:",
     outro:
-      "The fingerprint that gpg shows must be the one above: compare them, and stop if gpg says that the key is revoked or expired. The last command must accept the signature, then print OK after the name of your file. If it stops before, the file is not ours: do not open it.",
+      "The fingerprint that gpg shows must be the one above: compare them, and stop if gpg says that the key is revoked or expired. The last command must accept the signature, then print OK after the name of your file. If it stops before, the file does not come from PlayDQMJ1: do not open it.",
   },
   scope: {
     title: "Scope",
     terms: [
       [
         "Covered",
-        "The latest release and the main branch of every PlayDQMJ1 repository, the home page dqmj1.wiki, the game page and its portal, the PvP server, the public API, this site and the release workflows.",
+        "The latest release and the main branch of every PlayDQMJ1 repository, the home page dqmj1.wiki, the game page and its portal, the map of the ROM reverse.dqmj1.wiki, the PvP server, the public API, this site and the release workflows.",
       ],
       [
         "Not covered",
