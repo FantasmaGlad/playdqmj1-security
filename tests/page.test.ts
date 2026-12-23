@@ -39,7 +39,7 @@ test("every language gives the same commands and the same addresses", () => {
       "https://github.com/FantasmaGlad/playdqmj1-client/security/advisories/new",
       "https://github.com/FantasmaGlad/playdqmj1-client/security/policy",
       "mailto:security@dqmj1.wiki",
-      "https://play.dqmj1.wiki",
+      `https://play.dqmj1.wiki${pathOf(locale)}`,
       `https://dqmj1.wiki${pathOf(locale)}`,
       `https://reverse.dqmj1.wiki${pathOf(locale)}`,
     ]) {
