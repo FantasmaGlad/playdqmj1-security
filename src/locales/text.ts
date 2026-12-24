@@ -9,7 +9,7 @@ export type Page = {
   reportKey: string;
   report: { title: string; steps: readonly [string, string, string]; file: string };
   releaseKey: string;
-  verify: { title: string; intro: string; outro: string };
+  verify: { title: string; intro: string; outro: string; origin: string };
   scope: { title: string; terms: readonly Term[]; policy: string };
   history: { title: string; events: readonly Term[] };
 };

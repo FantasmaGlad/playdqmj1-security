@@ -33,6 +33,7 @@ test("every language gives the same commands and the same addresses", () => {
       "curl --fail --remote-name https://security.dqmj1.wiki/release.asc",
       "gpg --show-keys --with-fingerprint release.asc",
       "gpg --dearmor &lt; release.asc &gt; release.gpg &amp;&amp; gpgv --keyring ./release.gpg SHA256SUMS.asc SHA256SUMS &amp;&amp; sha256sum --check --ignore-missing SHA256SUMS",
+      "gh attestation verify playdqmj1_amd64.deb --repo FantasmaGlad/playdqmj1-client",
     ]);
     for (const sentence of [locale.page.report.steps[0], locale.page.verify.outro]) assert.match(sentence, /gpg/, locale.lang);
     for (const address of [
@@ -72,4 +73,10 @@ test("the files that name the site and its search key agree with it", () => {
   const keys = readdirSync(new URL("../public", import.meta.url)).filter((name) => /^[0-9a-f]{32}\.txt$/.test(name));
   assert.equal(keys.length, 1);
   assert.equal(`${read(keys[0] ?? "")}.txt`, keys[0]);
+});
+
+test("no identity, fingerprint or address widens a narrow page", () => {
+  const css = read("site.css");
+  assert.match(css, /\ndd \{[^}]*overflow-wrap: anywhere;/);
+  assert.match(css, /@media \(max-width: 600px\) \{[^]*?dl \{ grid-template-columns: minmax\(0, 1fr\); \}/);
 });

@@ -22,7 +22,7 @@ function keySection(title: string, text: Page, key: KeyFacts, files: readonly Fi
 <dl>
 <dt>${escape(labels.identity)}</dt><dd>${escape(key.identity)}</dd>
 <dt>${escape(labels.fingerprint)}</dt><dd><code>${key.fingerprint}</code></dd>
-<dt>${escape(labels.algorithms)}</dt><dd>${key.algorithms.join(", ")}</dd>
+<dt>${escape(labels.algorithms)}</dt><dd>${[...new Set(key.algorithms)].join(", ")}</dd>
 <dt>${escape(labels.expires)}</dt><dd>${key.expires}</dd>
 <dt>${escape(labels.files)}</dt><dd>${links}</dd>
 </dl>
@@ -57,6 +57,8 @@ ${commands([
   "gpg --dearmor < release.asc > release.gpg && gpgv --keyring ./release.gpg SHA256SUMS.asc SHA256SUMS && sha256sum --check --ignore-missing SHA256SUMS",
 ])}
 <p>${escape(verify.outro)}</p>
+<p>${escape(verify.origin)}</p>
+${commands(["gh attestation verify playdqmj1_amd64.deb --repo FantasmaGlad/playdqmj1-client"])}
 </section>`;
 }
 
