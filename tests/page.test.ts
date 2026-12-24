@@ -35,8 +35,33 @@ test("each README gives the fingerprints of the page", () => {
 
 test("the footer says that the project is unofficial and whom the rights belong to", () => {
   for (const { locale, html } of PAGES) {
-    assert.ok(html.slice(html.indexOf("<footer>")).includes(`<p class="rights">${locale.rights}</p>`), locale.lang);
-    for (const holder of ["ARMOR PROJECT", "BIRD STUDIO", "SQUARE ENIX", "SUGIYAMA KOBO"]) assert.ok(locale.rights.includes(holder), `${locale.lang}: ${holder}`);
+    assert.ok(html.slice(html.indexOf("<footer>")).includes(`<p class="rights">${locale.footer.rights}</p>`), locale.lang);
+    for (const holder of ["ARMOR PROJECT", "BIRD STUDIO", "SQUARE ENIX", "SUGIYAMA KOBO"]) assert.ok(locale.footer.rights.includes(holder), `${locale.lang}: ${holder}`);
+  }
+});
+
+test("the footer holds the links that every site of the project shares, in their order", () => {
+  for (const { locale, html } of PAGES) {
+    const own = pathOf(locale);
+    const footer = html.slice(html.indexOf("<footer>"));
+    assert.deepEqual([...footer.matchAll(/<a href="([^"]+)"/g)].map(([, href]) => href), [
+      `https://play.dqmj1.wiki${own}`,
+      `https://play.dqmj1.wiki${own}leaderboards`,
+      `https://play.dqmj1.wiki${own}replays`,
+      `https://play.dqmj1.wiki${own}status`,
+      `https://dqmj1.wiki${own}project/`,
+      "https://github.com/FantasmaGlad/playdqmj1-security",
+      "https://codeberg.org/FantasmaGlad/playdqmj1-security",
+      `https://reverse.dqmj1.wiki${own}`,
+      `https://music.dqmj1.wiki${own}`,
+      `https://packages.dqmj1.wiki${own}`,
+      "https://github.com/FantasmaGlad/playdqmj1-security/blob/main/docs/CONTRIBUTING.md",
+      own,
+      "/",
+      "/fr/",
+      "/ja/",
+    ]);
+    assert.ok(footer.includes(`<a href="${own}" aria-current="page">${locale.footer.project.report}</a>`), locale.lang);
   }
 });
 
@@ -62,11 +87,6 @@ test("every language gives the same commands and the same addresses", () => {
       "https://github.com/FantasmaGlad/playdqmj1-client/security/advisories/new",
       "https://github.com/FantasmaGlad/playdqmj1-client/security/policy",
       "mailto:security@dqmj1.wiki",
-      `https://play.dqmj1.wiki${pathOf(locale)}`,
-      `https://dqmj1.wiki${pathOf(locale)}`,
-      `https://reverse.dqmj1.wiki${pathOf(locale)}`,
-      `https://music.dqmj1.wiki${pathOf(locale)}`,
-      `https://packages.dqmj1.wiki${pathOf(locale)}`,
     ]) {
       assert.ok(html.includes(`<a href="${address}"`), `${locale.lang}: ${address}`);
     }
