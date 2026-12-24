@@ -40,6 +40,7 @@ done < <(cd "$root/dist" && find . -type f ! -name CNAME ! -name 404.html -print
 for host in play.dqmj1.wiki dqmj1.wiki reverse.dqmj1.wiki music.dqmj1.wiki packages.dqmj1.wiki; do
   compare "https://$host/$CONTACT" "$root/public/$CONTACT" || true
 done
+compare "https://packages.dqmj1.wiki/playdqmj1.asc" "$root/public/packages.asc" || true
 
 if answer=$(matches "$SITE/absent" "$root/dist/404.html" --write-out '%{http_code}') && [ "$answer" = 404 ]; then
   echo "an absent address answers 404 with the page of the repository"

@@ -66,7 +66,7 @@ function footer({ locale, path }: Frame): string {
     `<a href="${REPOSITORY}">GitHub</a>`,
     ...languages,
   ];
-  return `<footer>\n<p>${links.join(" · ")}</p>\n</footer>`;
+  return `<footer>\n<p>${links.join(" · ")}</p>\n<p class="rights">${escape(locale.rights)}</p>\n</footer>`;
 }
 
 export function renderFrame(frame: Frame): string {

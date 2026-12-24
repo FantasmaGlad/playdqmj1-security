@@ -10,6 +10,7 @@ export type Page = {
   report: { title: string; steps: readonly [string, string, string]; file: string };
   releaseKey: string;
   verify: { title: string; intro: string; outro: string; origin: string };
+  packagesKey: { title: string; use: string };
   scope: { title: string; terms: readonly Term[]; policy: string };
   history: { title: string; events: readonly Term[] };
 };
@@ -20,5 +21,6 @@ export type Locale = {
   name: string;
   missing: string;
   share: { title: string; lines: readonly string[] };
+  rights: string;
   page: Page;
 };

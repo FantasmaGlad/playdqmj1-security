@@ -7,6 +7,7 @@ import test, { type TestContext } from "node:test";
 
 const HOSTS = ["security.dqmj1.wiki", "play.dqmj1.wiki", "dqmj1.wiki", "reverse.dqmj1.wiki", "music.dqmj1.wiki", "packages.dqmj1.wiki"];
 const CONTACT = ".well-known/security.txt";
+const PACKAGES_KEY = "packages.dqmj1.wiki/playdqmj1.asc";
 const POLICY = "content-security-policy: default-src 'none'; frame-ancestors 'none'";
 const HEADERS = ["strict-transport-security: max-age=31536000", "x-content-type-options: nosniff", POLICY];
 const CURL = `#!/usr/bin/env bash
@@ -47,6 +48,7 @@ function published(t: TestContext): Served {
   execFileSync("node", ["src/build.ts"]);
   cpSync("dist", join(served, "security.dqmj1.wiki"), { recursive: true });
   for (const host of HOSTS) cpSync(join("public", CONTACT), join(served, host, CONTACT));
+  cpSync("public/packages.asc", join(served, PACKAGES_KEY));
   const write = (path: string, content: string): void => {
     mkdirSync(dirname(join(served, path)), { recursive: true });
     writeFileSync(join(served, path), content);
@@ -93,6 +95,12 @@ test("the contact file of each site is compared with the signed one", (t) => {
     assert.equal(status, 1);
     assert.ok(failures.includes(`FAILED https://${host}/${CONTACT} is not the file of the repository`), host);
   }
+});
+
+test("the key of the package repositories is compared with the one they serve", (t) => {
+  const site = published(t);
+  site.write(PACKAGES_KEY, "another key");
+  assert.deepEqual(site.check(), { status: 1, failures: [`FAILED https://${PACKAGES_KEY} is not the file of the repository`] });
 });
 
 test("an address that exists where none should is a failure", (t) => {

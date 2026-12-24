@@ -34,6 +34,10 @@ export const PAGE: Page = {
     origin:
       "GitHub also attests that it built each file from the public code. Its gh tool checks that origin, here for the Debian package of the client:",
   },
+  packagesKey: {
+    title: "Package repositories key",
+    use: "Signs the APT, DNF, Zypper and pacman repositories of packages.dqmj1.wiki, a page that shows the same fingerprint.",
+  },
   scope: {
     title: "Scope",
     terms: [

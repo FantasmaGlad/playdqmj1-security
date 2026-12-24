@@ -5,7 +5,7 @@ import { renderFrame } from "./layout.ts";
 import { POLICY, SITE } from "./links.ts";
 import type { Locale, Page, Term } from "./locales/text.ts";
 
-export type SiteKeys = { security: KeyFacts; release: KeyFacts };
+export type SiteKeys = { security: KeyFacts; release: KeyFacts; packages: KeyFacts };
 
 type FileLink = { href: string; name: string };
 
@@ -14,11 +14,11 @@ function terms(list: readonly Term[]): string {
   return `<dl>\n${rows.join("\n")}\n</dl>`;
 }
 
-function keySection(title: string, text: Page, key: KeyFacts, files: readonly FileLink[]): string {
+function keySection(title: string, text: Page, key: KeyFacts, files: readonly FileLink[], use?: string): string {
   const links = files.map(({ href, name }) => `<a href="${href}">${name}</a>`).join(" · ");
   const { labels } = text;
   return `<section>
-<h2>${escape(title)}</h2>
+<h2>${escape(title)}</h2>${use ? `\n<p>${escape(use)}</p>` : ""}
 <dl>
 <dt>${escape(labels.identity)}</dt><dd>${escape(key.identity)}</dd>
 <dt>${escape(labels.fingerprint)}</dt><dd><code>${key.fingerprint}</code></dd>
@@ -72,6 +72,7 @@ export function renderPage(locale: Locale, keys: SiteKeys): string {
 ${reportSection(text)}
 ${keySection(text.releaseKey, text, keys.release, [{ href: "/release.asc", name: "release.asc" }])}
 ${verifySection(text)}
+${keySection(text.packagesKey.title, text, keys.packages, [{ href: "/packages.asc", name: "packages.asc" }], text.packagesKey.use)}
 <section>
 <h2>${escape(text.scope.title)}</h2>
 ${terms(text.scope.terms)}

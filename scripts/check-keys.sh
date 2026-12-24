@@ -30,6 +30,7 @@ check_key() {
 
 check_key security.asc EE53031A96ACF37A4650666EE5E2E368F2A1F706
 check_key release.asc 7AF3AFFCF7102D5D244F1D6F73F4573A6E278260
+check_key packages.asc A27FA0A4DAA2F6034655E4AA0C99988C51663D2D
 
 policy="$root/public/.well-known/security.txt"
 gpg --batch --quiet --import "$root/public/security.asc"

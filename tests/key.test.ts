@@ -15,6 +15,9 @@ test("reads the published keys as gpg --show-keys does", () => {
   const release = readKey(read("release.asc"));
   assert.equal(release.fingerprint, "7AF3 AFFC F710 2D5D 244F 1D6F 73F4 573A 6E27 8260");
   assert.deepEqual(release.algorithms, ["Ed25519", "Ed25519"]);
+  const packages = readKey(read("packages.asc"));
+  assert.equal(packages.fingerprint, "A27F A0A4 DAA2 F603 4655 E4AA 0C99 988C 5166 3D2D");
+  assert.equal(packages.expires, "2031-12-23");
 });
 
 test("security.txt names the security key and expires before it, within a year", () => {

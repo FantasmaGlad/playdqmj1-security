@@ -34,6 +34,10 @@ export const PAGE: Page = {
     origin:
       "GitHub atteste aussi qu'il a construit chaque fichier à partir du code public. Son outil gh contrôle cette origine, ici pour le paquet Debian du client :",
   },
+  packagesKey: {
+    title: "Clé des dépôts de paquets",
+    use: "Signe les dépôts APT, DNF, Zypper et pacman de packages.dqmj1.wiki, qui montre la même empreinte.",
+  },
   scope: {
     title: "Périmètre",
     terms: [

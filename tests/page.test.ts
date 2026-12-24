@@ -15,6 +15,7 @@ test("each key is shown under its own title, with its own file", () => {
     for (const [title, key, file] of [
       [locale.page.reportKey, KEYS.security, "/security.asc"],
       [locale.page.releaseKey, KEYS.release, "/release.asc"],
+      [locale.page.packagesKey.title, KEYS.packages, "/packages.asc"],
     ] as const) {
       const section = html.split("<section>").find((part) => part.startsWith(`\n<h2>${title}</h2>`));
       assert.ok(section, `${locale.lang}: ${title}`);
@@ -22,6 +23,27 @@ test("each key is shown under its own title, with its own file", () => {
       assert.ok(section.includes(escape(key.identity)) && section.includes(`<a href="${file}">`));
     }
   }
+});
+
+test("each README gives the fingerprints of the page", () => {
+  for (const { locale } of PAGES) {
+    const readme = read(locale.lang === "en" ? "../README.md" : `../docs/README.${locale.lang}.md`);
+    const rows = [...readme.matchAll(/\/(\w+)\.asc\) \| `([^`]+)`<br>`([^`]+)` \|/g)].map(([, file, first, last]) => [file, `${first} ${last}`]);
+    assert.deepEqual(rows, Object.entries(KEYS).map(([file, { fingerprint }]) => [file, fingerprint]), locale.lang);
+  }
+});
+
+test("the footer says that the project is unofficial and whom the rights belong to", () => {
+  for (const { locale, html } of PAGES) {
+    assert.ok(html.slice(html.indexOf("<footer>")).includes(`<p class="rights">${locale.rights}</p>`), locale.lang);
+    for (const holder of ["ARMOR PROJECT", "BIRD STUDIO", "SQUARE ENIX", "SUGIYAMA KOBO"]) assert.ok(locale.rights.includes(holder), `${locale.lang}: ${holder}`);
+  }
+});
+
+test("the text keeps its size whatever the window", () => {
+  const sizes = [...read("site.css").matchAll(/font(?:-size)?: ([^;]+);/g)].map(([, size = ""]) => size);
+  assert.ok(sizes.length > 0);
+  for (const size of sizes) assert.doesNotMatch(size, /\d(vh|vw|vmin|vmax|dvh|svh|lvh)|clamp/, size);
 });
 
 test("every language gives the same commands and the same addresses", () => {

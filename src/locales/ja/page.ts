@@ -34,6 +34,10 @@ export const PAGE: Page = {
     origin:
       "GitHub は、各ファイルを公開コードからビルドしたことも証明しています。gh ツールでその出所を確認できます。次はクライアントの Debian パッケージの例です。",
   },
+  packagesKey: {
+    title: "パッケージリポジトリの鍵",
+    use: "packages.dqmj1.wiki の APT、DNF、Zypper、pacman リポジトリに署名する鍵です。同じフィンガープリントがそのページにも表示されています。",
+  },
   scope: {
     title: "対象範囲",
     terms: [
