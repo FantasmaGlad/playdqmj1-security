@@ -38,7 +38,7 @@ pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .copy:focus-visible { outline: 2px solid #000; outline-offset: 1px; }
 dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 1.2em; row-gap: 0.15em; margin: 0.3em 0; }
 dt { font-weight: 600; }
-dd { margin: 0; }
+dd { margin: 0; overflow-wrap: anywhere; }
 footer { margin-top: 1.4em; font-size: 0.85em; }
 footer p { margin: 0; }
 @media (min-width: 901px) {
@@ -51,6 +51,6 @@ footer p { margin: 0; }
 }
 @media (max-width: 600px) {
   pre { width: 100%; padding: 1.5em 0 0; }
-  dl { grid-template-columns: 1fr; }
+  dl { grid-template-columns: minmax(0, 1fr); }
   dt { margin-top: 0.5em; }
 }

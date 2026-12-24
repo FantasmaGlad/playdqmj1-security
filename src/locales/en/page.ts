@@ -28,9 +28,11 @@ export const PAGE: Page = {
   verify: {
     title: "Check a release",
     intro:
-      "The checksums of every release are signed by the release key. Put SHA256SUMS and SHA256SUMS.asc of the release beside the file you downloaded, then run in that folder:",
+      "The checksums of every release are signed by the release key. Put SHA256SUMS and SHA256SUMS.asc, listed on GitHub with the files of the release, beside the file you downloaded, then run in that folder:",
     outro:
       "The fingerprint that gpg shows must be the one above: compare them, and stop if gpg says that the key is revoked or expired. The last command must accept the signature, then print OK after the name of your file. If it stops before, the file does not come from PlayDQMJ1: do not open it.",
+    origin:
+      "GitHub also attests that it built each file from the public code. Its gh tool checks that origin, here for the Debian package of the client:",
   },
   scope: {
     title: "Scope",

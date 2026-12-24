@@ -28,9 +28,11 @@ export const PAGE: Page = {
   verify: {
     title: "Vérifier une version",
     intro:
-      "Les sommes de chaque version sont signées par la clé des versions. Placez les fichiers SHA256SUMS et SHA256SUMS.asc de la version à côté du fichier téléchargé, puis lancez dans ce dossier :",
+      "Les sommes de chaque version sont signées par la clé des versions. Placez SHA256SUMS et SHA256SUMS.asc, listés sur GitHub avec les fichiers de la version, à côté du fichier téléchargé, puis lancez dans ce dossier :",
     outro:
       "L'empreinte affichée par gpg doit être celle ci-dessus : comparez-les, et arrêtez-vous si gpg dit que la clé est révoquée ou expirée. La dernière commande doit accepter la signature, puis afficher OK après le nom de votre fichier. Si elle s'arrête avant, le fichier ne vient pas de PlayDQMJ1 : ne l'ouvrez pas.",
+    origin:
+      "GitHub atteste aussi qu'il a construit chaque fichier à partir du code public. Son outil gh contrôle cette origine, ici pour le paquet Debian du client :",
   },
   scope: {
     title: "Périmètre",
