@@ -15,7 +15,7 @@ const capture = (html: string, pattern: RegExp): string => {
 const digest = (value: unknown): string =>
   createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 16);
 
-test("a page names its language and its address, and links to itself in every other language", () => {
+test("a page names its language and its address, and links to every language", () => {
   for (const { locale, path, html } of PAGES) {
     const where = pathOf(locale, path);
     assert.ok(html.includes(`<html lang="${locale.lang}">`), where);
@@ -23,8 +23,9 @@ test("a page names its language and its address, and links to itself in every ot
     assert.ok(html.includes(`<link rel="alternate" hreflang="x-default" href="https://security.dqmj1.wiki${path}">`), where);
     for (const other of LOCALES) {
       assert.ok(html.includes(`<link rel="alternate" hreflang="${other.lang}" href="${urlOf(other, path)}">`), where);
-      const link = `<a href="${pathOf(other, path)}" lang="${other.lang}" hreflang="${other.lang}">${other.name}</a>`;
-      assert.equal(html.includes(link), other !== locale, `${where}: ${other.lang}`);
+      const here = other === locale ? ' aria-current="page"' : "";
+      const link = `<a href="${pathOf(other, path)}" lang="${other.lang}" hreflang="${other.lang}"${here}>${other.name}</a>`;
+      assert.ok(html.includes(link), `${where}: ${other.lang}`);
     }
   }
 });

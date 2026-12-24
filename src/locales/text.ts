@@ -21,6 +21,12 @@ export type Locale = {
   name: string;
   missing: string;
   share: { title: string; lines: readonly string[] };
-  rights: string;
+  footer: {
+    label: string;
+    rights: string;
+    game: { title: string; play: string; leaderboards: string; replays: string; status: string };
+    project: { title: string; about: string; source: string; copy: string; decompilation: string; music: string; packages: string; contribute: string; report: string };
+    languages: string;
+  };
   page: Page;
 };

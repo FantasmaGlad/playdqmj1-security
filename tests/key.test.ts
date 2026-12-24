@@ -25,7 +25,10 @@ test("security.txt names the security key and expires before it, within a year",
   const text = read(".well-known/security.txt");
   assert.ok(text.includes(`openpgp4fpr:${key.fingerprint.replaceAll(" ", "").toLowerCase()}`));
   const expires = text.match(/^Expires: (\d{4}-\d{2}-\d{2})T/m)?.[1] ?? "";
-  assert.ok(expires > "2027-01-01" && expires <= key.expires, expires);
+  const today = new Date().toISOString().slice(0, 10);
+  const nextYear = new Date();
+  nextYear.setUTCFullYear(nextYear.getUTCFullYear() + 1);
+  assert.ok(expires > today && expires <= key.expires && expires <= nextYear.toISOString().slice(0, 10), expires);
 });
 
 test("refuses a file without a key", () => {
