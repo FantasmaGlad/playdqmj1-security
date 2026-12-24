@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test, { type TestContext } from "node:test";
 
-const HOSTS = ["security.dqmj1.wiki", "play.dqmj1.wiki", "dqmj1.wiki", "reverse.dqmj1.wiki", "music.dqmj1.wiki"];
+const HOSTS = ["security.dqmj1.wiki", "play.dqmj1.wiki", "dqmj1.wiki", "reverse.dqmj1.wiki", "music.dqmj1.wiki", "packages.dqmj1.wiki"];
 const CONTACT = ".well-known/security.txt";
 const POLICY = "content-security-policy: default-src 'none'; frame-ancestors 'none'";
 const HEADERS = ["strict-transport-security: max-age=31536000", "x-content-type-options: nosniff", POLICY];
