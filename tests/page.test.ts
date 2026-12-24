@@ -111,7 +111,9 @@ test("text is escaped", () => {
 
 test("the files that name the site and its search key agree with it", () => {
   assert.equal(read("CNAME").trim(), new URL(SITE).host);
-  assert.ok(read("../scripts/announce.sh").includes(`{host: "${new URL(SITE).host}", key: $key, `));
+  const publication = read("../.github/workflows/pages.yml");
+  assert.ok(publication.includes(` scripts/announce.sh ${new URL(SITE).host} public <<< `));
+  assert.ok(publication.includes(`(scripts/changed-addresses.sh dist/sitemap.xml ${SITE}/sitemap.xml)`));
   const keys = readdirSync(new URL("../public", import.meta.url)).filter((name) => /^[0-9a-f]{32}\.txt$/.test(name));
   assert.equal(keys.length, 1);
   assert.equal(`${read(keys[0] ?? "")}.txt`, keys[0]);
