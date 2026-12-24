@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { chmodSync, cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test, { type TestContext } from "node:test";
@@ -69,6 +69,19 @@ function published(t: TestContext): Served {
 
 test("the site of the repository passes", (t) => {
   assert.deepEqual(published(t).check(), { status: 0, failures: [] });
+});
+
+test("each built page shows the fingerprint of each key", () => {
+  execFileSync("node", ["src/build.ts"]);
+  const fingerprints = [
+    "EE53 031A 96AC F37A 4650 666E E5E2 E368 F2A1 F706",
+    "7AF3 AFFC F710 2D5D 244F 1D6F 73F4 573A 6E27 8260",
+    "A27F A0A4 DAA2 F603 4655 E4AA 0C99 988C 5166 3D2D",
+  ];
+  for (const page of ["index.html", "fr/index.html", "ja/index.html"]) {
+    const shown = [...readFileSync(join("dist", page), "utf8").matchAll(/<code>((?:[0-9A-F]{4} ?){10})<\/code>/g)].map(([, fingerprint]) => fingerprint);
+    assert.deepEqual(shown, fingerprints, page);
+  }
 });
 
 test("every altered, missing or misdirected file is named, whatever comes first", (t) => {

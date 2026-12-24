@@ -1,4 +1,5 @@
 import { escape } from "./escape.ts";
+import { FAVICON } from "./favicon.ts";
 import { GAME, MUSIC, PACKAGES, PROJECT, REPOSITORY, ROM_MAP } from "./links.ts";
 import { DEFAULT_LOCALE, LOCALES, pathOf, urlOf } from "./locales/index.ts";
 import type { Locale } from "./locales/text.ts";
@@ -47,6 +48,7 @@ function head(frame: Frame): string {
     ...sharing(frame),
     ...shareImage(locale),
     ...(path === "/" && locale === DEFAULT_LOCALE ? [siteName()] : []),
+    ...FAVICON,
     '<link rel="stylesheet" href="/site.css">',
     ...(script ? [`<script src="${script.source}" defer></script>`] : []),
   ].join("\n");
