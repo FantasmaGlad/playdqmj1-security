@@ -37,7 +37,7 @@ while read -r file; do
   done
 done < <(cd "$root/dist" && find . -type f ! -name CNAME ! -name 404.html -printf '%P\n' | sort)
 
-for host in play.dqmj1.wiki dqmj1.wiki reverse.dqmj1.wiki music.dqmj1.wiki; do
+for host in play.dqmj1.wiki dqmj1.wiki reverse.dqmj1.wiki music.dqmj1.wiki packages.dqmj1.wiki; do
   compare "https://$host/$CONTACT" "$root/public/$CONTACT" || true
 done
 

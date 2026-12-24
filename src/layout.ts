@@ -1,5 +1,5 @@
 import { escape } from "./escape.ts";
-import { GAME, MUSIC, PROJECT, REPOSITORY, ROM_MAP } from "./links.ts";
+import { GAME, MUSIC, PACKAGES, PROJECT, REPOSITORY, ROM_MAP } from "./links.ts";
 import { DEFAULT_LOCALE, LOCALES, pathOf, urlOf } from "./locales/index.ts";
 import type { Locale } from "./locales/text.ts";
 import { shareImage } from "./share.ts";
@@ -62,6 +62,7 @@ function footer({ locale, path }: Frame): string {
     `<a href="${GAME}${pathOf(locale, "/")}">play.dqmj1.wiki</a>`,
     `<a href="${ROM_MAP}${pathOf(locale, "/")}">reverse.dqmj1.wiki</a>`,
     `<a href="${MUSIC}${pathOf(locale, "/")}">music.dqmj1.wiki</a>`,
+    `<a href="${PACKAGES}${pathOf(locale, "/")}">packages.dqmj1.wiki</a>`,
     `<a href="${REPOSITORY}">GitHub</a>`,
     ...languages,
   ];

@@ -43,6 +43,7 @@ test("every language gives the same commands and the same addresses", () => {
       `https://dqmj1.wiki${pathOf(locale)}`,
       `https://reverse.dqmj1.wiki${pathOf(locale)}`,
       `https://music.dqmj1.wiki${pathOf(locale)}`,
+      `https://packages.dqmj1.wiki${pathOf(locale)}`,
     ]) {
       assert.ok(html.includes(`<a href="${address}"`), `${locale.lang}: ${address}`);
     }
