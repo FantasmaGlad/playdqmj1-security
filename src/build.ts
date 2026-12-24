@@ -16,6 +16,7 @@ cpSync(join(root, "public"), output, { recursive: true });
 const keys: SiteKeys = {
   security: readKey(publicFile("security.asc")),
   release: readKey(publicFile("release.asc")),
+  packages: readKey(publicFile("packages.asc")),
 };
 const write = (path: string, html: string): void => {
   const target = join(output, path, "index.html");

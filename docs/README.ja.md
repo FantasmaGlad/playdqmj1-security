@@ -33,6 +33,7 @@
 | :--- | :--- |
 | [報告](https://security.dqmj1.wiki/security.asc) | `EE53 031A 96AC F37A 4650`<br>`666E E5E2 E368 F2A1 F706` |
 | [リリース](https://security.dqmj1.wiki/release.asc) | `7AF3 AFFC F710 2D5D 244F`<br>`1D6F 73F4 573A 6E27 8260` |
+| [パッケージリポジトリ](https://security.dqmj1.wiki/packages.asc) | `A27F A0A4 DAA2 F603 4655`<br>`E4AA 0C99 988C 5166 3D2D` |
 
 ## 開発に参加する
 
