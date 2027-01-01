@@ -122,6 +122,19 @@ test("an address that exists where none should is a failure", (t) => {
   assert.equal(site.check().status, 1);
 });
 
+test("the headers are those of the last answer, not of one that failed before it", (t) => {
+  const site = published(t);
+  const answers = (first: readonly string[], last: readonly string[]): string => [["HTTP/2 503", ...first], ["HTTP/2 200", ...last]].map((lines) => `${lines.join("\r\n")}\r\n\r\n`).join("");
+  site.write("headers", answers([], HEADERS));
+  assert.deepEqual(site.check(), { status: 0, failures: [] });
+  for (const header of HEADERS) {
+    site.write("headers", answers(HEADERS, HEADERS.filter((other) => other !== header)));
+    const { status, failures } = site.check();
+    assert.equal(status, 1, header);
+    assert.ok(failures.length > 0 && failures.every((line) => line.includes(`has no header ${header.split(":")[0]}`)), header);
+  }
+});
+
 test("a page without one of its security headers is a failure", (t) => {
   for (const header of HEADERS) {
     const site = published(t);

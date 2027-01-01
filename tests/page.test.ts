@@ -44,22 +44,23 @@ test("the footer holds the links that every site of the project shares, in their
   for (const { locale, html } of PAGES) {
     const own = pathOf(locale);
     const footer = html.slice(html.indexOf("<footer>"));
-    assert.deepEqual([...footer.matchAll(/<a href="([^"]+)"/g)].map(([, href]) => href), [
-      `https://play.dqmj1.wiki${own}`,
-      `https://play.dqmj1.wiki${own}leaderboards`,
-      `https://play.dqmj1.wiki${own}replays`,
-      `https://play.dqmj1.wiki${own}status`,
-      `https://dqmj1.wiki${own}project/`,
-      "https://github.com/FantasmaGlad/playdqmj1-security",
-      "https://codeberg.org/FantasmaGlad/playdqmj1-security",
-      `https://reverse.dqmj1.wiki${own}`,
-      `https://music.dqmj1.wiki${own}`,
-      `https://packages.dqmj1.wiki${own}`,
-      "https://github.com/FantasmaGlad/playdqmj1-security/blob/main/docs/CONTRIBUTING.md",
-      own,
-      "/",
-      "/fr/",
-      "/ja/",
+    const { game, project } = locale.footer;
+    assert.deepEqual([...footer.matchAll(/<a href="([^"]+)"[^>]*>([^<]*)<\/a>/g)].map(([, href, label]) => [href, label]), [
+      [`https://play.dqmj1.wiki${own}`, escape(game.play)],
+      [`https://play.dqmj1.wiki${own}leaderboards`, escape(game.leaderboards)],
+      [`https://play.dqmj1.wiki${own}replays`, escape(game.replays)],
+      [`https://play.dqmj1.wiki${own}status`, escape(game.status)],
+      [`https://dqmj1.wiki${own}project/`, escape(project.about)],
+      ["https://github.com/FantasmaGlad/playdqmj1-security", escape(project.source)],
+      ["https://codeberg.org/FantasmaGlad/playdqmj1-security", escape(project.copy)],
+      [`https://reverse.dqmj1.wiki${own}`, escape(project.decompilation)],
+      [`https://music.dqmj1.wiki${own}`, escape(project.music)],
+      [`https://packages.dqmj1.wiki${own}`, escape(project.packages)],
+      ["https://github.com/FantasmaGlad/playdqmj1-security/blob/main/docs/CONTRIBUTING.md", escape(project.contribute)],
+      [own, escape(project.report)],
+      ["/", "English"],
+      ["/fr/", "Français"],
+      ["/ja/", "日本語"],
     ]);
     assert.ok(footer.includes(`<a href="${own}" aria-current="page">${locale.footer.project.report}</a>`), locale.lang);
   }
