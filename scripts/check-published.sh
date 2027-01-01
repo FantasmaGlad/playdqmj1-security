@@ -20,7 +20,8 @@ matches() {
 }
 
 compare() {
-  if matches "$1" "$2" --fail --dump-header "$work/headers"; then
+  if matches "$1" "$2" --fail --dump-header "$work/answers"; then
+    awk '/^HTTP\// { last = "" } { last = last $0 "\n" } END { printf "%s", last }' "$work/answers" > "$work/headers"
     echo "$1 matches"
   else
     fail "$1 is not the file of the repository"
