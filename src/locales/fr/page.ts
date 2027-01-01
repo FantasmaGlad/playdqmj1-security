@@ -43,7 +43,7 @@ export const PAGE: Page = {
     terms: [
       [
         "Couvert",
-        "La dernière version et la branche principale de chaque dépôt PlayDQMJ1, la page d’accueil dqmj1.wiki, la page de jeu et son portail, la carte de la ROM reverse.dqmj1.wiki, l’atelier de musique music.dqmj1.wiki, les dépôts de paquets packages.dqmj1.wiki, le serveur PvP, l’API publique, ce site et les workflows des versions.",
+        "La dernière version et la branche principale de chaque dépôt PlayDQMJ1, la page d’accueil dqmj1.wiki, la page de jeu et son portail, la carte de la ROM reverse.dqmj1.wiki, l’éditeur de musique music.dqmj1.wiki, les dépôts de paquets packages.dqmj1.wiki, le serveur PvP, l’API publique, ce site et les workflows des versions.",
       ],
       [
         "Hors périmètre",
